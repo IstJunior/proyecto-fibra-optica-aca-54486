@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACA Final Proyectos de Valor agregado y Fibra Óptica de Alta Velocidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Warm Neutral (Stone, Gray, Blue Accent) -->
+    <!-- Application Structure Plan: Una SPA basada en pestañas (Inicio, Topología, Plan de IP, Configuraciones, Pruebas). Esta estructura deconstruye el tutorial lineal en un dashboard no lineal orientado a tareas. Los usuarios pueden acceder inmediatamente a información específica (como la configuración de un dispositivo) a través de la pestaña 'Configuraciones' con su menú desplegable, lo cual es más usable que desplazarse por un documento largo. La pestaña 'Inicio' proporciona contexto de alto nivel y un gráfico de conteo de usuarios para cumplir con el requisito de Chart.js. -->
+    <!-- Visualization & Content Choices: 1. Datos de Usuarios -> Objetivo: Comparar -> Viz: Gráfico de Barras (Chart.js) -> Interacción: Tooltip -> Justificación: Cumple con el mandato de la librería, visualiza la escala del sitio. 2. Lista de Equipos -> Objetivo: Informar/Organizar -> Viz: Lista HTML -> Interacción: Botones de Filtro por Sede (JS) -> Justificación: Permite al usuario aislar equipos por sede. 3. Plan de IP -> Objetivo: Informar/Organizar -> Viz: Tarjetas HTML -> Interacción: Botones de Filtro por Sede (JS) -> Justificación: Más limpio que una tabla estática, más fácil de encontrar información para una sede. 4. Comandos CLI -> Objetivo: Informar/Tarea -> Viz: Bloque <pre><code> -> Interacción: Menú Desplegable (actualización JS), Botón de Copiar (JS) -> Justificación: Interactividad central. Proporciona acceso directo a configuraciones de dispositivos específicos. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .config-code {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link.active {
+            border-bottom-color: #651096;
+            color: #651096;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans leading-relaxed">
+
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <nav class="container mx-auto px-4 py-3">
+            <h1 class="text-xl md:text-2xl font-bold text-blue-700">ACA Final Proyectos de Valor agregado y Fibra Óptica de Alta Velocidad</h1>
+        </nav>
+        <div class="border-b border-stone-200">
+            <div class="container mx-auto px-4">
+                <div class="flex space-x-4 overflow-x-auto pb-2">
+                    <button class="nav-link py-3 px-1 border-b-2 border-transparent text-stone-600 hover:text-blue-600" data-target="inicio">Inicio y Resumen</button>
+                    <button class="nav-link py-3 px-1 border-b-2 border-transparent text-stone-600 hover:text-blue-600" data-target="topologia">Topología y Equipos</button>
+                    <button class="nav-link py-3 px-1 border-b-2 border-transparent text-stone-600 hover:text-blue-600" data-target="ip">Plan de IP (VLANs)</button>
+                    <button class="nav-link py-3 px-1 border-b-2 border-transparent text-stone-600 hover:text-blue-600" data-target="config">Configuraciones (CLI)</button>
+                    <button class="nav-link py-3 px-1 border-b-2 border-transparent text-stone-600 hover:text-blue-600" data-target="servicios">Servicios y Pruebas</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="inicio" class="content-section space-y-6">
+
+            <!-- ===== INICIO DE PORTADA ===== -->
+            <div class="bg-white p-8 rounded-lg shadow-md border border-stone-200 mb-8">
+                <div class="text-center">
+                    <h3 class="text-xl font-semibold text-stone-800">Corporación Unificada Nacional de Educación Superior – CUN</h3>
+                    <p class="text-lg text-stone-700 mt-1">Facultad de Ingeniería</p>
+                    <p class="text-lg text-stone-700">Programa: Ingeniería de Sistemas</p>
+                </div>
+                
+                <hr class="my-6">
+                
+                <div class="text-center">
+                    <p class="text-sm text-stone-600 uppercase tracking-wider">FIBRA OPTICA/54486/SEGUNDO BLOQUE/25V04</p>
+                    <h2 class="text-3xl font-bold text-blue-700 mt-4">
+                        ACA Final Proyectos de Valor agregado y Fibra Óptica de Alta Velocidad
+                    </h2>
+                </div>
+    
+                <div class="text-center mt-8">
+                    <p class="text-lg font-semibold text-stone-800">Estudiante:</p>
+                    <p class="text-2xl text-stone-900 mt-1">Gustavo Junior Montes Marrugo</p>
+                </div>
+            </div>
+            <!-- ===== FIN DE PORTADA ===== -->
+
+
+            <h2 class="text-3xl font-semibold text-stone-900 border-b pb-2">Resumen del Proyecto (Plan de Red)</h2>
+            <p class="text-lg">
+                Esta aplicación interactiva desglosa el plan para construir una red empresarial multi-sede en Packet Tracer. El objetivo es simular una Sede Central (Bogotá) con servicios centralizados y dos sucursales (Medellín y Cali) conectadas a través de una WAN simulada por un ISP.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200">
+                    <h3 class="text-xl font-bold text-blue-700">Bogotá (Central)</h3>
+                    <p class="mt-2">Red principal (Core) con 2 pisos, ~50 usuarios, y servidores centralizados (DHCP, DNS, HTTP).</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200">
+                    <h3 class="text-xl font-bold text-green-700">Medellín (Sucursal)</h3>
+                    <p class="mt-2">Red de sucursal con 1 piso y ~20 usuarios. Se conecta a la WAN para acceder a los servicios centrales.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200">
+                    <h3 class="text-xl font-bold text-yellow-700">Cali (Sucursal)</h3>
+                    <p class="mt-2">Red de sucursal similar con 1 piso y ~15 usuarios. También depende de la conectividad WAN.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200">
+                <h3 class="text-xl font-semibold text-center text-stone-900 mb-4">Usuarios Aproximados por Sede</h3>
+                <div class="chart-container">
+                    <canvas id="userChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-stone-600 mt-4">Este gráfico visualiza la escala de usuarios en cada sede, lo que justifica el diseño jerárquico más robusto en Bogotá.</p>
+            </div>
+        </section>
+
+        <section id="topologia" class="content-section space-y-6 hidden">
+            <h2 class="text-3xl font-semibold text-stone-900 border-b pb-2">Topología y Equipos</h2>
+            <p class="text-lg">
+                Aquí puede explorar los dispositivos específicos requeridos para cada sede. La topología general es un modelo Hub-and-Spoke, con Bogotá como el "Hub" y Medellín/Cali como los "Spokes", todos conectados a través de un router ISP central.
+            </p>
+            
+            <div class="flex justify-center space-x-2 my-4">
+                <button class="topo-filter-btn px-4 py-2 rounded-md bg-blue-600 text-white font-semibold shadow-sm" data-site="bogota">Bogotá</button>
+                <button class="topo-filter-btn px-4 py-2 rounded-md bg-stone-500 text-white font-semibold shadow-sm" data-site="medellin">Medellín</button>
+                <button class="topo-filter-btn px-4 py-2 rounded-md bg-stone-500 text-white font-semibold shadow-sm" data-site="cali">Cali</button>
+                <button class="topo-filter-btn px-4 py-2 rounded-md bg-stone-500 text-white font-semibold shadow-sm" data-site="isp">WAN (ISP)</button>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200">
+                <h3 id="equipment-title" class="text-2xl font-bold text-blue-700 mb-4">Equipos: Bogotá</h3>
+                <ul id="equipment-list" class="list-disc list-inside space-y-2 text-lg">
+                </ul>
+            </div>
+        </section>
+
+        <section id="ip" class="content-section space-y-6 hidden">
+            <h2 class="text-3xl font-semibold text-stone-900 border-b pb-2">Plan de Direccionamiento IP y VLANs</h2>
+            <p class="text-lg">
+                El direccionamiento IP está segmentado por sede y por función usando VLANs. Cada sede tiene un supernet (ej. `10.10.0.0/16` para Bogotá), que luego se subdivide para administración, usuarios y servidores. Explore el plan para cada sede a continuación.
+            </p>
+            <div class="flex justify-center space-x-2 my-4">
+                <button class="ip-filter-btn px-4 py-2 rounded-md bg-blue-600 text-white font-semibold shadow-sm" data-site="bogota">Bogotá</button>
+                <button class="ip-filter-btn px-4 py-2 rounded-md bg-stone-500 text-white font-semibold shadow-sm" data-site="medellin">Medellín</button>
+                <button class="ip-filter-btn px-4 py-2 rounded-md bg-stone-500 text-white font-semibold shadow-sm" data-site="cali">Cali</button>
+            </div>
+
+            <div id="ip-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            </div>
+        </section>
+
+        <section id="config" class="content-section space-y-6 hidden">
+            <h2 class="text-3xl font-semibold text-stone-900 border-b pb-2">Configuraciones de Dispositivos (CLI)</h2>
+            <p class="text-lg">
+                Esta es la sección central para la implementación. Seleccione un dispositivo de la lista para ver su configuración CLI completa. Use el botón "Copiar" para transferir fácilmente los comandos a su terminal de Packet Tracer.
+            </p>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                    <div class="flex-grow">
+                        <label for="device-select" class="block text-sm font-medium text-stone-700 mb-1">Seleccione un Dispositivo:</label>
+                        <select id="device-select" class="w-full md:w-auto p-2 border border-stone-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            <option value="sw-core-bog">SW-Core-BOG (L3)</option>
+                            <option value="sw-acceso-1">SW-ACCESO-1 (L2)</option>
+                            <option value="r-bogota">R-Bogota (Borde)</option>
+                            <option value="r-isp">R-ISP (Nube)</option>
+                            <option value="r-medellin">R-Medellin</option>
+                            <option value="r-cali">R-Cali</option>
+                            <option value="vpn">VPN Opcional (Site-to-Site)</option>
+                        </select>
+                    </div>
+                    <button id="copy-config-btn" class="px-4 py-2 rounded-md bg-green-600 text-white font-semibold shadow-sm hover:bg-green-700 transition-colors">
+                        Copiar Configuración
+                    </button>
+                </div>
+                <div class="bg-gray-900 text-white p-4 rounded-md config-code">
+                    <pre><code id="config-display" class="language-bash text-sm"></code></pre>
+                </div>
+                <p id="copy-feedback" class="text-sm text-green-600 mt-2 h-4"></p>
+            </div>
+        </section>
+
+        <section id="servicios" class="content-section space-y-6 hidden">
+            <h2 class="text-3xl font-semibold text-stone-900 border-b pb-2">Servicios Centralizados y Pruebas</h2>
+            <p class="text-lg">
+                Una vez que la infraestructura está configurada, el siguiente paso es configurar los servicios en el servidor de Bogotá y luego verificar la conectividad completa de la red.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200 space-y-4">
+                    <h3 class="text-2xl font-bold text-blue-700">Servidor (Bogotá)</h3>
+                    <p>El servidor en la VLAN 30 (IP: `10.10.30.10`) manejará DHCP, DNS y HTTP.</p>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold">Configuración IP del Servidor:</h4>
+                        <ul class="list-disc list-inside ml-4">
+                            <li>IP: `10.10.30.10`</li>
+                            <li>Máscara: `255.255.255.0`</li>
+                            <li>Gateway: `10.10.30.1` (SVI del SW-Core)</li>
+                            <li>DNS: `10.10.30.10` (él mismo)</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-semibold">Servicio DHCP (Pool VLAN 20):</h4>
+                        <ul class="list-disc list-inside ml-4">
+                            <li>Default Gateway: `10.10.20.1`</li>
+                            <li>DNS Server: `10.10.30.10`</li>
+                            <li>Start IP: `10.10.20.100`</li>
+                            <li>Subnet Mask: `255.255.255.0`</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold">Servicio DNS:</h4>
+                        <ul class="list-disc list-inside ml-4">
+                            <li>Registro A: `www.optifiber.com` -> `10.10.30.10`</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200 space-y-4">
+                    <h3 class="text-2xl font-bold text-green-700">Pruebas de Conectividad</h3>
+                    <p>Verifique la conectividad desde diferentes puntos de la red.</p>
+
+                    <div>
+                        <h4 class="text-lg font-semibold">Desde PC de Usuario (Bogotá):</h4>
+                        <pre class="bg-gray-900 text-white p-3 rounded-md text-sm"><code>ping 10.10.20.1 (Gateway VLAN)
+ping 10.10.30.10 (Servidor)
+ping www.optifiber.com (DNS)
+ping 200.0.0.1 (ISP)</code></pre>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-semibold">Desde PC de Medellín:</h4>
+                        <pre class="bg-gray-900 text-white p-3 rounded-md text-sm"><code>ping 10.11.254.1 (Gateway Local)
+ping 200.0.0.5 (ISP)
+ping 10.10.30.10 (Servidor Bogotá)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const topoFilterBtns = document.querySelectorAll('.topo-filter-btn');
+            const ipFilterBtns = document.querySelectorAll('.ip-filter-btn');
+            const deviceSelect = document.getElementById('device-select');
+            const configDisplay = document.getElementById('config-display');
+            const copyConfigBtn = document.getElementById('copy-config-btn');
+            const copyFeedback = document.getElementById('copy-feedback');
+            const equipmentList = document.getElementById('equipment-list');
+            const equipmentTitle = document.getElementById('equipment-title');
+            const ipCardsContainer = document.getElementById('ip-cards-container');
+
+            const equipmentData = {
+                bogota: [
+                    "1 Router (2911 o 1941)",
+                    "1 Switch L3 (Catalyst 3560) - SW-Core-BOG",
+                    "2 Switches L2 (2960) - SW-ACCESO",
+                    "1 Servidor (DHCP + DNS + HTTP)",
+                    "3 PCs (Admin, Usuario, Web)",
+                    "1 Access Point + 1 Laptop (Opcional)"
+                ],
+                medellin: [
+                    "1 Router (1941) - R-Medellin",
+                    "1 Switch L2 (2960)",
+                    "2 PCs",
+                    "1 Servidor (DHCP local opcional)"
+                ],
+                cali: [
+                    "1 Router (1941) - R-Cali",
+                    "1 Switch L2 (2960)",
+                    "2 PCs",
+                    "1 Servidor (DHCP local opcional)"
+                ],
+                isp: [
+                    "1 Router (ISP Intermedio)",
+                    "1 'Cloud' (Simulación WAN)"
+                ]
+            };
+            
+            const ipData = {
+                bogota: [
+                    { vlan: "VLAN 10 (Admin)", red: "10.10.10.0/24" },
+                    { vlan: "VLAN 20 (Usuarios)", red: "10.10.20.0/24" },
+                    { vlan: "VLAN 30 (Servidores)", red: "10.10.30.0/24" }
+                ],
+                medellin: [
+                    { vlan: "VLAN 10 (Admin)", red: "10.11.10.0/24" },
+                    { vlan: "VLAN 20 (Usuarios)", red: "10.11.20.0/24" },
+                    { vlan: "VLAN 30 (Servidores)", red: "10.11.30.0/24" }
+                ],
+                cali: [
+                    { vlan: "VLAN 10 (Admin)", red: "10.12.10.0/24" },
+                    { vlan: "VLAN 20 (Usuarios)", red: "10.12.20.0/24" },
+                    { vlan: "VLAN 30 (Servidores)", red: "10.12.30.0/24" }
+                ]
+            };
+
+            const configData = {
+                'sw-core-bog': `enable
+conf t
+hostname SW-Core-BOG
+
+vlan 10
+ name ADMIN
+vlan 20
+ name USUARIOS
+vlan 30
+ name SERVIDORES
+exit
+
+interface Vlan10
+ ip address 10.10.10.1 255.255.255.0
+ no shutdown
+interface Vlan20
+ ip address 10.10.20.1 255.255.255.0
+ no shutdown
+interface Vlan30
+ ip address 10.10.30.1 255.255.255.0
+ no shutdown
+
+ip routing
+
+! Ruta por defecto hacia el router de borde
+ip route 0.0.0.0 0.0.0.0 10.10.254.1
+
+! Trunk hacia switches de acceso
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+exit
+write`,
+                'sw-acceso-1': `enable
+conf t
+hostname SW-ACCESO-1
+
+! Puertos de acceso para usuarios
+interface range fa0/1-10
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+exit
+
+! Puerto de admin
+interface fa0/11
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+exit
+
+! Puerto de servidor
+interface fa0/12
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+exit
+
+! Trunk hacia el Core
+interface gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+exit
+write`,
+                'r-bogota': `enable
+conf t
+hostname R-Bogota
+
+! Interface LAN hacia SW-Core
+interface g0/0
+ description CONEXION-LAN-CORE
+ ip address 10.10.254.1 255.255.255.0
+ no shutdown
+ ip nat inside
+exit
+
+! Interface WAN hacia ISP
+interface s0/0/0
+ description CONEXION-WAN-ISP
+ ip address 200.0.0.2 255.255.255.252
+ clock rate 64000
+ no shutdown
+ ip nat outside
+exit
+
+! Ruta por defecto hacia ISP
+ip route 0.0.0.0 0.0.0.0 200.0.0.1
+
+! NAT para permitir a la red interna salir a Internet
+access-list 1 permit 10.10.0.0 0.0.255.255
+ip nat inside source list 1 interface s0/0/0 overload
+
+! OSPF (Opcional)
+router ospf 1
+ network 10.10.0.0 0.0.255.255 area 0
+ network 200.0.0.0 0.0.0.3 area 0
+exit
+write`,
+                'r-isp': `enable
+conf t
+hostname R-ISP
+
+interface s0/0/0
+ description A-BOGOTA
+ ip address 200.0.0.1 255.255.255.252
+ no shutdown
+interface s0/0/1
+ description A-MEDELLIN
+ ip address 200.0.0.5 255.255.255.252
+ no shutdown
+interface s0/0/2
+ description A-CALI
+ ip address 200.0.0.9 255.255.255.252
+ no shutdown
+
+! OSPF (Opcional)
+router ospf 1
+ network 200.0.0.0 0.0.0.255 area 0
+exit
+write`,
+                'r-medellin': `enable
+conf t
+hostname R-Medellin
+
+! Interface LAN
+interface g0/0
+ ip address 10.11.254.1 255.255.255.0
+ no shutdown
+exit
+
+! Interface WAN
+interface s0/0/0
+ ip address 200.0.0.6 255.255.255.252
+ clock rate 64000
+ no shutdown
+exit
+
+! Ruta por defecto
+ip route 0.0.0.0 0.0.0.0 200.0.0.5
+
+! OSPF (Opcional)
+router ospf 1
+ network 10.11.0.0 0.0.255.255 area 0
+ network 200.0.0.4 0.0.0.3 area 0
+exit
+write`,
+                'r-cali': `enable
+conf t
+hostname R-Cali
+
+! Interface LAN
+interface g0/0
+ ip address 10.12.254.1 255.255.255.0
+ no shutdown
+exit
+
+! Interface WAN
+interface s0/0/0
+ ip address 200.0.0.10 255.255.255.252
+ clock rate 64000
+ no shutdown
+exit
+
+! Ruta por defecto
+ip route 0.0.0.0 0.0.0.0 200.0.0.9
+
+! OSPF (Opcional)
+router ospf 1
+ network 10.12.0.0 0.0.255.255 area 0
+ network 200.0.0.8 0.0.0.3 area 0
+exit
+write`,
+                'vpn': `! ----- En R-Bogota -----
+crypto isakmp policy 10
+ encr aes
+ hash sha
+ authentication pre-share
+ group 2
+crypto isakmp key cisco address 200.0.0.6 ! IP WAN de Medellin
+
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+
+crypto map VPN 10 ipsec-isakmp
+ set peer 200.0.0.6
+ set transform-set VPN-SET
+ match address 101
+
+interface s0/0/0
+ crypto map VPN
+
+access-list 101 permit ip 10.10.0.0 0.0.255.255 10.11.0.0 0.0.255.255
+
+! ----- En R-Medellin (similar, apuntando a Bogota) -----
+crypto isakmp policy 10
+ encr aes
+ hash sha
+ authentication pre-share
+ group 2
+crypto isakmp key cisco address 200.0.0.2 ! IP WAN de Bogota
+
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+
+crypto map VPN 10 ipsec-isakmp
+ set peer 200.0.0.2
+ set transform-set VPN-SET
+ match address 101
+
+interface s0/0/0
+ crypto map VPN
+
+access-list 101 permit ip 10.11.0.0 0.0.255.255 10.10.0.0 0.0.255.255`
+            };
+
+            function switchTab(targetId) {
+                contentSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                document.getElementById(targetId).classList.remove('hidden');
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.target === targetId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    switchTab(e.target.dataset.target);
+                });
+            });
+
+            function updateEquipment(site) {
+                equipmentList.innerHTML = equipmentData[site]
+                    .map(item => `<li>${item}</li>`)
+                    .join('');
+                equipmentTitle.textContent = `Equipos: ${site.charAt(0).toUpperCase() + site.slice(1)}`;
+                
+                topoFilterBtns.forEach(btn => {
+                    btn.classList.remove('bg-blue-600');
+                    btn.classList.add('bg-stone-500');
+                });
+                document.querySelector(`.topo-filter-btn[data-site="${site}"]`).classList.add('bg-blue-600');
+                document.querySelector(`.topo-filter-btn[data-site="${site}"]`).classList.remove('bg-stone-500');
+            }
+            
+            topoFilterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    updateEquipment(e.target.dataset.site);
+                });
+            });
+
+            function updateIpCards(site) {
+                ipCardsContainer.innerHTML = ipData[site].map(vlan => `
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200 transform transition-transform duration-300 hover:scale-105">
+                        <h3 class="text-xl font-bold text-blue-700">${vlan.vlan}</h3>
+                        <p class="text-lg mt-2 font-mono">${vlan.red}</p>
+                    </div>
+                `).join('');
+                
+                ipFilterBtns.forEach(btn => {
+                    btn.classList.remove('bg-blue-600');
+                    btn.classList.add('bg-stone-500');
+                });
+                document.querySelector(`.ip-filter-btn[data-site="${site}"]`).classList.add('bg-blue-600');
+                document.querySelector(`.ip-filter-btn[data-site="${site}"]`).classList.remove('bg-stone-500');
+            }
+
+            ipFilterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    updateIpCards(e.target.dataset.site);
+                });
+            });
+
+            function updateConfig() {
+                const device = deviceSelect.value;
+                configDisplay.textContent = configData[device];
+            }
+
+            deviceSelect.addEventListener('change', updateConfig);
+
+            copyConfigBtn.addEventListener('click', () => {
+                const textToCopy = configDisplay.textContent;
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = textToCopy;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+
+                copyFeedback.textContent = '¡Configuración copiada al portapapeles!';
+                setTimeout(() => {
+                    copyFeedback.textContent = '';
+                }, 2000);
+            });
+
+            const ctx = document.getElementById('userChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Bogotá', 'Medellín', 'Cali'],
+                    datasets: [{
+                        label: 'Usuarios Aprox.',
+                        data: [50, 20, 15],
+                        backgroundColor: [
+                            'rgba(37, 99, 235, 0.7)',
+                            'rgba(22, 163, 74, 0.7)',
+                            'rgba(202, 138, 4, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(37, 99, 235, 1)',
+                            'rgba(22, 163, 74, 1)',
+                            'rgba(202, 138, 4, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+            
+            switchTab('inicio');
+            updateEquipment('bogota');
+            updateIpCards('bogota');
+            updateConfig();
+        });
+    </script>
+</body>
+</html>
